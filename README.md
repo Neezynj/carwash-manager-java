@@ -30,3 +30,5 @@ Application console développée en Java dans le cadre du module **Conception et
 * **Partie 1 (Modélisation & méthodes de base) :** 17 décembre 2026[cite: 1]
 * **Version finale & Rapport :** 18 janvier 2027[cite: 1]
 * **Soutenance orale :** 19 janvier 2027[cite: 1]
+
+test
