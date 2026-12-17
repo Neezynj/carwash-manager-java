@@ -1,11 +1,9 @@
 /*
- * Projet  : Station de lavage (carwash-manager-java) - Partie 1
- * Membres : Edwin AKOPIAN, Valentin CHARBONNIER, Bastien CELERIER, Nils JOLY
- * Groupe  : ING1 APP BDML2 - EFREI Paris - 2026/2027
- * Fichier : Saisie.java
- * Rôle    : Regroupe toutes les saisies au clavier (classe Scanner), afin de
- *           ne pas les mélanger avec les traitements des autres classes.
- * Date    : 17/12/2026
+ * Noms : Edwin AKOPIAN, Valentin CHARBONNIER, Bastien CELERIER, Nils JOLY
+ * Groupe : ING1 APP BDML2
+ * Rôle du programme : Projet Station de lavage (partie 1) - Classe Saisie : saisies au clavier
+ *                    (Scanner), séparées des traitements et des affichages.
+ * Date : 17/12/2026
  */
 package carwash;
 
@@ -13,13 +11,12 @@ import java.util.Scanner;
 
 public class Saisie {
 
+    //attributs
     private static final Scanner SC = new Scanner(System.in);
 
-    /**
-     * Lit au clavier un entier compris entre min et max (inclus). La saisie
-     * est redemandée tant que la valeur n'est pas correcte. Si l'entrée
-     * standard est épuisée, la méthode retourne min.
-     */
+    //méthodes de saisie
+    // Lit au clavier un entier compris entre min et max (inclus). La saisie est redemandée tant que
+    // la valeur n'est pas correcte. Si l'entrée standard est épuisée, la méthode retourne min.
     public static int lireEntier(String message, int min, int max) {
         while (true) {
             System.out.print(message);
@@ -40,9 +37,7 @@ public class Saisie {
         }
     }
 
-    /**
-     * Lit au clavier une ligne de texte (chaîne vide si l'entrée est épuisée).
-     */
+    // Lit au clavier une ligne de texte (chaîne vide si l'entrée est épuisée).
     public static String lireTexte(String message) {
         System.out.print(message);
         return SC.hasNextLine() ? SC.nextLine().trim() : "";

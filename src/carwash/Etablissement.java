@@ -1,12 +1,11 @@
 /*
- * Projet  : Station de lavage (carwash-manager-java) - Partie 1
- * Membres : Edwin AKOPIAN, Valentin CHARBONNIER, Bastien CELERIER, Nils JOLY
- * Groupe  : ING1 APP BDML2 - EFREI Paris - 2026/2027
- * Fichier : Etablissement.java
- * Rôle    : Établissement de lavage : nom, clients (tableau 1D trié par
- *           ordre lexicographique) et planning des rendez-vous des 7 jours
- *           suivants (tableau 2D : une ligne par créneau, une colonne par jour).
- * Date    : 17/12/2026
+ * Noms : Edwin AKOPIAN, Valentin CHARBONNIER, Bastien CELERIER, Nils JOLY
+ * Groupe : ING1 APP BDML2
+ * Rôle du programme : Projet Station de lavage (partie 1) - Classe Etablissement : nom,
+ *                    clients (tableau 1D trié par ordre lexicographique) et planning des
+ *                    rendez-vous des 7 jours suivants (tableau 2D : une ligne par créneau,
+ *                    une colonne par jour).
+ * Date : 17/12/2026
  */
 package carwash;
 
@@ -23,10 +22,9 @@ import static java.time.temporal.ChronoUnit.MINUTES;
 
 public class Etablissement {
 
-    // ---- Clients ----
+    //constantes
     public static final int NB_MAX_CLIENTS = 100;     // capacité par défaut du tableau de clients
 
-    // ---- Planning ----
     public static final int NB_JOURS = 7;                                   // planning des 7 jours suivants
     public static final LocalTime HEURE_OUVERTURE = LocalTime.of(10, 0);
     public static final LocalTime HEURE_FERMETURE = LocalTime.of(18, 0);
@@ -40,6 +38,7 @@ public class Etablissement {
     private static final DateTimeFormatter FORMAT_JOUR_COURT =
             DateTimeFormatter.ofPattern("EEE dd/MM", Locale.FRENCH);
 
+    //attributs
     private String nom;
     private int nbClients;              // nombre de clients enregistrés
     private Client[] clients;           // clients triés par ordre lexicographique
@@ -47,24 +46,19 @@ public class Etablissement {
     private LocalDate premierJour;      // premier jour du planning (colonne 0)
     private RendezVous[][] planning;    // planning[créneau][jour], null si le créneau est libre
 
-    /**
-     * Crée un établissement avec la capacité de clients par défaut.
-     */
+    //constructeurs
+    // Crée un établissement avec la capacité de clients par défaut.
     public Etablissement(String nom) {
         this(nom, NB_MAX_CLIENTS);
     }
 
-    /**
-     * Crée un établissement pouvant enregistrer au plus capaciteClients
-     * clients ; le planning couvre les 7 jours qui suivent aujourd'hui.
-     */
+    // Crée un établissement pouvant enregistrer au plus capaciteClients clients ; le planning
+    // couvre les 7 jours qui suivent aujourd'hui.
     public Etablissement(String nom, int capaciteClients) {
         this(nom, capaciteClients, LocalDate.now().plusDays(1));
     }
 
-    /**
-     * Crée un établissement dont le planning commence au jour donné.
-     */
+    // Crée un établissement dont le planning commence au jour donné.
     public Etablissement(String nom, int capaciteClients, LocalDate premierJour) {
         this.nom = nom;
         this.clients = new Client[capaciteClients];
@@ -74,10 +68,7 @@ public class Etablissement {
         this.planning = new RendezVous[NB_CRENEAUX][NB_JOURS];
     }
 
-    // =====================================================================
-    //  Accesseurs
-    // =====================================================================
-
+    //accesseurs
     public String getNom() {
         return this.nom;
     }
@@ -90,10 +81,8 @@ public class Etablissement {
         return this.clients.length;
     }
 
-    /**
-     * Retourne le i-ème client (ordre lexicographique), ou null si l'indice
-     * ne correspond à aucun client.
-     */
+    // Retourne le i-ème client (ordre lexicographique), ou null si l'indice ne correspond à aucun
+    // client.
     public Client getClient(int i) {
         return (i >= 0 && i < this.nbClients) ? this.clients[i] : null;
     }
@@ -102,16 +91,9 @@ public class Etablissement {
         return this.nbClients == this.clients.length;
     }
 
-    // =====================================================================
-    //  Gestion des clients
-    // =====================================================================
-
-    /**
-     * Recherche le client correspondant au nom et au numéro de téléphone
-     * donnés (nom comparé sans tenir compte des majuscules).
-     *
-     * Retourne le client trouvé, ou null s'il n'y en a pas
-     */
+    //méthodes de gestion des clients
+    // Recherche le client correspondant au nom et au numéro de téléphone donnés (nom comparé sans
+    // tenir compte des majuscules). Retourne le client trouvé, ou null s'il n'y en a pas.
     public Client rechercher(String nom, String telephone) {
         for (int i = 0; i < this.nbClients; i++) {
             if (this.clients[i].correspond(nom, telephone)) {
@@ -121,31 +103,22 @@ public class Etablissement {
         return null;
     }
 
-    /**
-     * Ajoute un client à partir de son nom et de son numéro de téléphone.
-     *
-     * Retourne le client ajouté (ou le client déjà enregistré avec ce nom et
-     *          ce téléphone), null si le tableau des clients est plein
-     */
+    // Ajoute un client à partir de son nom et de son numéro de téléphone. Retourne le client ajouté
+    // (ou le client déjà enregistré avec ce nom et ce téléphone), null si le tableau des clients
+    // est plein.
     public Client ajouter(String nom, String telephone) {
         return ajouterClient(nom, telephone, null);
     }
 
-    /**
-     * Ajoute un client à partir de son nom, de son numéro de téléphone et de
-     * son adresse électronique.
-     *
-     * Retourne le client ajouté (ou le client déjà enregistré avec ce nom et
-     *          ce téléphone), null si le tableau des clients est plein
-     */
+    // Ajoute un client à partir de son nom, de son numéro de téléphone et de son adresse
+    // électronique. Retourne le client ajouté (ou le client déjà enregistré avec ce nom et ce
+    // téléphone), null si le tableau des clients est plein.
     public Client ajouter(String nom, String telephone, String email) {
         return ajouterClient(nom, telephone, email);
     }
 
-    /**
-     * Traitement commun aux deux méthodes ajouter : numérotation automatique
-     * continue puis insertion à sa place dans le tableau trié.
-     */
+    // Traitement commun aux deux méthodes ajouter : numérotation automatique continue puis
+    // insertion à sa place dans le tableau trié.
     private Client ajouterClient(String nom, String telephone, String email) {
         Client existant = rechercher(nom, telephone);
         if (existant != null) {
@@ -165,10 +138,8 @@ public class Etablissement {
         return nouveau;
     }
 
-    /**
-     * Insère un client dans le tableau en conservant l'ordre lexicographique :
-     * les clients qui doivent être placés après lui sont décalés d'une case.
-     */
+    // Insère un client dans le tableau en conservant l'ordre lexicographique : les clients qui
+    // doivent être placés après lui sont décalés d'une case.
     private void inserer(Client c) {
         int i = this.nbClients;
         while (i > 0 && this.clients[i - 1].placerApres(c)) {
@@ -179,10 +150,7 @@ public class Etablissement {
         this.nbClients++;
     }
 
-    // =====================================================================
-    //  Planning : jours, heures et créneaux
-    // =====================================================================
-
+    //méthodes de gestion du planning
     public LocalDate getPremierJour() {
         return this.premierJour;
     }
@@ -191,23 +159,17 @@ public class Etablissement {
         return this.premierJour.plusDays(NB_JOURS - 1);
     }
 
-    /**
-     * Date correspondant à la colonne j du planning.
-     */
+    // Date correspondant à la colonne j du planning.
     public LocalDate getJour(int j) {
         return this.premierJour.plusDays(j);
     }
 
-    /**
-     * Heure de début correspondant à la ligne i du planning.
-     */
+    // Heure de début correspondant à la ligne i du planning.
     public LocalTime getHeure(int i) {
         return HEURE_OUVERTURE.plusMinutes((long) i * DUREE_CRENEAU);
     }
 
-    /**
-     * Colonne du planning correspondant à un jour, -1 s'il n'en fait pas partie.
-     */
+    // Colonne du planning correspondant à un jour, -1 s'il n'en fait pas partie.
     private int indiceJour(LocalDate jour) {
         if (jour == null) {
             return -1;
@@ -216,11 +178,8 @@ public class Etablissement {
         return (ecart >= 0 && ecart < NB_JOURS) ? (int) ecart : -1;
     }
 
-    /**
-     * Ligne du planning correspondant à une heure de début de créneau, -1 si
-     * l'heure ne correspond à aucun créneau (hors horaires ou non alignée sur
-     * une demi-heure).
-     */
+    // Ligne du planning correspondant à une heure de début de créneau, -1 si l'heure ne correspond
+    // à aucun créneau (hors horaires ou non alignée sur une demi-heure).
     private int indiceCreneau(LocalTime heure) {
         if (heure == null || heure.getSecond() != 0 || heure.getNano() != 0) {
             return -1;
@@ -233,24 +192,17 @@ public class Etablissement {
         return (i < NB_CRENEAUX) ? i : -1;
     }
 
-    /**
-     * Indique si le jour fait partie des 7 jours du planning.
-     */
+    // Indique si le jour fait partie des 7 jours du planning.
     public boolean dansPlanning(LocalDate jour) {
         return indiceJour(jour) >= 0;
     }
 
-    /**
-     * Indique si l'établissement est ouvert ce jour-là (fermé le lundi,
-     * ouvert les jours fériés).
-     */
+    // Indique si l'établissement est ouvert ce jour-là (fermé le lundi, ouvert les jours fériés).
     public boolean estOuvert(LocalDate jour) {
         return jour != null && jour.getDayOfWeek() != JOUR_FERMETURE;
     }
 
-    /**
-     * Indique si un créneau (date et heure) est libre et réservable.
-     */
+    // Indique si un créneau (date et heure) est libre et réservable.
     public boolean estDisponible(LocalDateTime creneau) {
         if (creneau == null) {
             return false;
@@ -260,9 +212,7 @@ public class Etablissement {
         return j >= 0 && i >= 0 && estOuvert(creneau.toLocalDate()) && this.planning[i][j] == null;
     }
 
-    /**
-     * Rendez-vous pris sur un créneau, null si le créneau est libre ou invalide.
-     */
+    // Rendez-vous pris sur un créneau, null si le créneau est libre ou invalide.
     public RendezVous getRendezVous(LocalDateTime creneau) {
         if (creneau == null) {
             return null;
@@ -272,9 +222,7 @@ public class Etablissement {
         return (i >= 0 && j >= 0) ? this.planning[i][j] : null;
     }
 
-    /**
-     * Nombre de rendez-vous enregistrés dans le planning.
-     */
+    // Nombre de rendez-vous enregistrés dans le planning.
     public int getNbRendezVous() {
         int nb = 0;
         for (int i = 0; i < NB_CRENEAUX; i++) {
@@ -287,10 +235,8 @@ public class Etablissement {
         return nb;
     }
 
-    /**
-     * Heures encore disponibles pour un jour donné (tableau vide si le jour
-     * est hors planning, un lundi ou complet).
-     */
+    // Heures encore disponibles pour un jour donné (tableau vide si le jour est hors planning, un
+    // lundi ou complet).
     public LocalTime[] heuresDisponibles(LocalDate jour) {
         LocalTime[] heures = new LocalTime[NB_CRENEAUX];
         int nb = 0;
@@ -306,10 +252,8 @@ public class Etablissement {
         return Arrays.copyOf(heures, nb);
     }
 
-    /**
-     * Jours du planning où le créneau de l'heure donnée est encore libre
-     * (tableau vide si l'heure ne correspond à aucun créneau).
-     */
+    // Jours du planning où le créneau de l'heure donnée est encore libre (tableau vide si l'heure
+    // ne correspond à aucun créneau).
     public LocalDate[] joursDisponibles(LocalTime heure) {
         LocalDate[] jours = new LocalDate[NB_JOURS];
         int nb = 0;
@@ -325,17 +269,10 @@ public class Etablissement {
         return Arrays.copyOf(jours, nb);
     }
 
-    // =====================================================================
-    //  Recherche d'un créneau (affichage + choix de l'utilisateur)
-    // =====================================================================
-
-    /**
-     * Recherche un créneau pour un jour donné : affiche les heures
-     * disponibles, fait choisir l'une d'elles et retourne le créneau.
-     *
-     * Retourne le créneau choisi, ou null si aucun n'est disponible ou si
-     *          l'utilisateur annule
-     */
+    //méthodes de recherche d'un créneau
+    // Recherche un créneau pour un jour donné : affiche les heures disponibles, fait choisir l'une
+    // d'elles et retourne le créneau correspondant (null si aucun n'est disponible ou si
+    // l'utilisateur annule).
     public LocalDateTime rechercher(LocalDate jour) {
         LocalTime[] heures = heuresDisponibles(jour);       // traitement
         afficherHeuresDisponibles(jour, heures);            // affichage
@@ -347,13 +284,9 @@ public class Etablissement {
         return (choix == 0) ? null : LocalDateTime.of(jour, heures[choix - 1]);
     }
 
-    /**
-     * Recherche un créneau pour une heure donnée : affiche les jours
-     * disponibles, fait choisir l'un d'eux et retourne le créneau.
-     *
-     * Retourne le créneau choisi, ou null si aucun n'est disponible ou si
-     *          l'utilisateur annule
-     */
+    // Recherche un créneau pour une heure donnée : affiche les jours disponibles, fait choisir l'un
+    // d'eux et retourne le créneau correspondant (null si aucun n'est disponible ou si
+    // l'utilisateur annule).
     public LocalDateTime rechercher(LocalTime heure) {
         LocalDate[] jours = joursDisponibles(heure);        // traitement
         afficherJoursDisponibles(heure, jours);             // affichage
@@ -365,9 +298,7 @@ public class Etablissement {
         return (choix == 0) ? null : LocalDateTime.of(jours[choix - 1], heure);
     }
 
-    /**
-     * Affiche la liste numérotée des heures disponibles pour un jour.
-     */
+    // Affiche la liste numérotée des heures disponibles pour un jour.
     public void afficherHeuresDisponibles(LocalDate jour, LocalTime[] heures) {
         if (!dansPlanning(jour)) {
             System.out.println("Le " + jour + " ne fait pas partie du planning ("
@@ -384,9 +315,7 @@ public class Etablissement {
         }
     }
 
-    /**
-     * Affiche la liste numérotée des jours disponibles pour une heure.
-     */
+    // Affiche la liste numérotée des jours disponibles pour une heure.
     public void afficherJoursDisponibles(LocalTime heure, LocalDate[] jours) {
         if (indiceCreneau(heure) < 0) {
             System.out.println(heure + " ne correspond à aucun créneau (de " + HEURE_OUVERTURE + " à "
@@ -401,17 +330,10 @@ public class Etablissement {
         }
     }
 
-    // =====================================================================
-    //  Gestion des rendez-vous
-    // =====================================================================
-
-    /**
-     * Ajoute un rendez-vous pour une prestation express.
-     *
-     * Retourne le rendez-vous ajouté, ou null si le client n'est pas un client
-     *          de l'établissement, si le créneau n'est pas disponible ou si la
-     *          catégorie est invalide
-     */
+    //méthodes de gestion des rendez-vous
+    // Ajoute un rendez-vous pour une prestation express. Retourne le rendez-vous ajouté, ou null si
+    // le client n'est pas un client de l'établissement, si le créneau n'est pas disponible ou si la
+    // catégorie est invalide.
     public RendezVous ajouter(Client client, LocalDateTime creneau, char categorie, boolean interieur) {
         if (!Prestation.categorieValide(categorie)) {
             return null;
@@ -419,11 +341,8 @@ public class Etablissement {
         return ajouterRendezVous(client, creneau, new PrestationExpress(categorie, interieur));
     }
 
-    /**
-     * Ajoute un rendez-vous pour une prestation véhicule sale.
-     *
-     * Retourne le rendez-vous ajouté, ou null (cf. méthode précédente)
-     */
+    // Ajoute un rendez-vous pour une prestation véhicule sale. Retourne le rendez-vous ajouté, ou
+    // null (cf. méthode précédente).
     public RendezVous ajouter(Client client, LocalDateTime creneau, char categorie) {
         if (!Prestation.categorieValide(categorie)) {
             return null;
@@ -431,12 +350,8 @@ public class Etablissement {
         return ajouterRendezVous(client, creneau, new PrestationSale(categorie));
     }
 
-    /**
-     * Ajoute un rendez-vous pour une prestation véhicule très sale.
-     *
-     * Retourne le rendez-vous ajouté, ou null (cf. méthodes précédentes, ou
-     *          type de salissure invalide)
-     */
+    // Ajoute un rendez-vous pour une prestation véhicule très sale. Retourne le rendez-vous ajouté,
+    // ou null (cf. méthodes précédentes, ou type de salissure invalide).
     public RendezVous ajouter(Client client, LocalDateTime creneau, char categorie, int typeSalissure) {
         if (!Prestation.categorieValide(categorie) || !PrestationTresSale.salissureValide(typeSalissure)) {
             return null;
@@ -444,10 +359,8 @@ public class Etablissement {
         return ajouterRendezVous(client, creneau, new PrestationTresSale(categorie, typeSalissure));
     }
 
-    /**
-     * Traitement commun aux trois méthodes ajouter de rendez-vous : vérifie
-     * le client et le créneau, puis place le rendez-vous dans le planning.
-     */
+    // Traitement commun aux trois méthodes ajouter de rendez-vous : vérifie le client et le
+    // créneau, puis place le rendez-vous dans le planning.
     private RendezVous ajouterRendezVous(Client client, LocalDateTime creneau, Prestation prestation) {
         if (client == null || rechercher(client.getNom(), client.getTelephone()) != client
                 || !estDisponible(creneau)) {
@@ -460,10 +373,7 @@ public class Etablissement {
         return rdv;
     }
 
-    // =====================================================================
-    //  Affichage
-    // =====================================================================
-
+    //méthodes d'affichage
     @Override
     public String toString() {
         StringBuilder sb = new StringBuilder();
@@ -488,10 +398,8 @@ public class Etablissement {
         return sb.toString();
     }
 
-    /**
-     * Planning sous forme de grille : une ligne par créneau, une colonne par
-     * jour. "." = libre, numéro = client ayant rendez-vous, "fermé" = lundi.
-     */
+    // Planning sous forme de grille : une ligne par créneau, une colonne par jour. "." = libre,
+    // numéro = client ayant rendez-vous, "fermé" = lundi.
     public String planningEnTexte() {
         StringBuilder sb = new StringBuilder();
         sb.append("Planning du ").append(this.premierJour.format(FORMAT_JOUR)).append(" au ")
@@ -519,9 +427,7 @@ public class Etablissement {
         return sb.toString();
     }
 
-    /**
-     * Affiche l'établissement (clients et planning).
-     */
+    // Affiche l'établissement (clients et planning).
     public void afficher() {
         System.out.print(this);
     }
