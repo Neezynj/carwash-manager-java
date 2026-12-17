@@ -402,6 +402,65 @@ public class Etablissement {
     }
 
     // =====================================================================
+    //  Gestion des rendez-vous
+    // =====================================================================
+
+    /**
+     * Ajoute un rendez-vous pour une prestation express.
+     *
+     * @return le rendez-vous ajouté, ou null si le client n'est pas un client
+     *         de l'établissement, si le créneau n'est pas disponible ou si la
+     *         catégorie est invalide
+     */
+    public RendezVous ajouter(Client client, LocalDateTime creneau, char categorie, boolean interieur) {
+        if (!Prestation.categorieValide(categorie)) {
+            return null;
+        }
+        return ajouterRendezVous(client, creneau, new PrestationExpress(categorie, interieur));
+    }
+
+    /**
+     * Ajoute un rendez-vous pour une prestation véhicule sale.
+     *
+     * @return le rendez-vous ajouté, ou null (cf. méthode précédente)
+     */
+    public RendezVous ajouter(Client client, LocalDateTime creneau, char categorie) {
+        if (!Prestation.categorieValide(categorie)) {
+            return null;
+        }
+        return ajouterRendezVous(client, creneau, new PrestationSale(categorie));
+    }
+
+    /**
+     * Ajoute un rendez-vous pour une prestation véhicule très sale.
+     *
+     * @return le rendez-vous ajouté, ou null (cf. méthodes précédentes, ou
+     *         type de salissure invalide)
+     */
+    public RendezVous ajouter(Client client, LocalDateTime creneau, char categorie, int typeSalissure) {
+        if (!Prestation.categorieValide(categorie) || !PrestationTresSale.salissureValide(typeSalissure)) {
+            return null;
+        }
+        return ajouterRendezVous(client, creneau, new PrestationTresSale(categorie, typeSalissure));
+    }
+
+    /**
+     * Traitement commun aux trois méthodes ajouter de rendez-vous : vérifie
+     * le client et le créneau, puis place le rendez-vous dans le planning.
+     */
+    private RendezVous ajouterRendezVous(Client client, LocalDateTime creneau, Prestation prestation) {
+        if (client == null || rechercher(client.getNom(), client.getTelephone()) != client
+                || !estDisponible(creneau)) {
+            return null;
+        }
+        RendezVous rdv = new RendezVous(client, prestation);
+        int i = indiceCreneau(creneau.toLocalTime());
+        int j = indiceJour(creneau.toLocalDate());
+        this.planning[i][j] = rdv;
+        return rdv;
+    }
+
+    // =====================================================================
     //  Affichage
     // =====================================================================
 
