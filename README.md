@@ -1,4 +1,4 @@
-# Station de Lavage — Gestionnaire Console (Java POO)
+# Station de Lavage - Gestionnaire Console (Java POO)
 
 Application console développée en Java dans le cadre du module **Conception et Programmation Objet** (EFREI Paris - Année 2026/2027). Elle permet de piloter l'activité quotidienne d'une station de nettoyage manuel de véhicules.
 
