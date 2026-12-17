@@ -1,12 +1,10 @@
 /*
- * Projet  : Station de lavage (carwash-manager-java) - Partie 1
- * Membres : Edwin AKOPIAN, Valentin CHARBONNIER, Bastien CELERIER, Nils JOLY
- * Groupe  : ING1 APP BDML2 - EFREI Paris - 2026/2027
- * Fichier : Main.java
- * Rôle    : Programme principal : jeu d'essais de la partie 1. Chaque classe
- *           est instanciée et chaque méthode est testée ; les résultats
- *           attendus sont vérifiés automatiquement ([OK] / [ECHEC]).
- * Date    : 17/12/2026
+ * Noms : Edwin AKOPIAN, Valentin CHARBONNIER, Bastien CELERIER, Nils JOLY
+ * Groupe : ING1 APP BDML2
+ * Rôle du programme : Projet Station de lavage (partie 1) - Classe Main : programme principal,
+ *                    jeu d'essais de la partie 1 (chaque classe est instanciée et chaque
+ *                    méthode est testée).
+ * Date : 17/12/2026
  */
 package carwash;
 
@@ -16,9 +14,11 @@ import java.time.LocalTime;
 
 public class Main {
 
+    //compteurs du jeu d'essais
     private static int nbTests = 0;
     private static int nbEchecs = 0;
 
+    // Point d'entrée main
     public static void main(String[] args) {
         System.out.println("##### STATION DE LAVAGE - JEU D'ESSAIS DE LA PARTIE 1 #####");
 
@@ -37,9 +37,7 @@ public class Main {
         station.afficher();
     }
 
-    // =====================================================================
-    //  1.(a) Classe Client
-    // =====================================================================
+    // 1.(a) Classe Client
     private static void testerClient() {
         titre("1.(a) Classe Client : constructeurs, toString, placerApres");
 
@@ -58,9 +56,7 @@ public class Main {
         verifier("un client n'est pas placé après lui-même", !c1.placerApres(c1));
     }
 
-    // =====================================================================
-    //  1.(b) et 4.(a) Hiérarchie de prestations et calcul des prix
-    // =====================================================================
+    // 1.(b) et 4.(a) Hiérarchie de prestations et calcul des prix
     private static void testerPrestations() {
         titre("1.(b) / 4.(a) Prestations : lavage, sechage, prelavage, nettoyage");
 
@@ -126,9 +122,7 @@ public class Main {
         verifier("type de salissure 9 refusé", exception);
     }
 
-    // =====================================================================
-    //  1.(c) Classe RendezVous
-    // =====================================================================
+    // 1.(c) Classe RendezVous
     private static void testerRendezVous() {
         titre("1.(c) Classe RendezVous");
 
@@ -140,9 +134,7 @@ public class Main {
                 egal(rdv.getPrix(), rdv.getPrestation().nettoyage()));
     }
 
-    // =====================================================================
-    //  2. et 3. Classe Etablissement : gestion des clients
-    // =====================================================================
+    // 2. et 3. Classe Etablissement : gestion des clients
     private static Etablissement testerGestionClients() {
         titre("2. / 3. Etablissement : constructeur, affichage, gestion des clients");
 
@@ -189,9 +181,7 @@ public class Main {
         return station;
     }
 
-    // =====================================================================
-    //  4.(c) Etablissement : ajout de rendez-vous dans le planning
-    // =====================================================================
+    // 4.(c) Etablissement : ajout de rendez-vous dans le planning
     private static void testerPlanning(Etablissement station) {
         titre("4.(c) Etablissement : ajout des rendez-vous (express, sale, très sale)");
 
@@ -262,9 +252,7 @@ public class Main {
         station.afficher();
     }
 
-    // =====================================================================
-    //  4.(b) Recherche interactive d'un créneau puis prise de rendez-vous
-    // =====================================================================
+    // 4.(b) Recherche interactive d'un créneau puis prise de rendez-vous
     private static void testerRechercheCreneaux(Etablissement station) {
         titre("4.(b) Recherche d'un créneau pour un jour donné (saisie)");
         LocalDate jourOuvert = premierJourOuvert(station);
@@ -288,13 +276,9 @@ public class Main {
         System.out.println("Créneau retourné : " + station.rechercher(LocalTime.of(8, 0)));
     }
 
-    // =====================================================================
-    //  Outils du jeu d'essais
-    // =====================================================================
+    // Outils du jeu d'essais
 
-    /**
-     * Premier jour du planning où l'établissement est ouvert.
-     */
+    // Premier jour du planning où l'établissement est ouvert.
     private static LocalDate premierJourOuvert(Etablissement station) {
         LocalDate jour = station.getPremierJour();
         while (!station.estOuvert(jour)) {
@@ -303,9 +287,7 @@ public class Main {
         return jour;
     }
 
-    /**
-     * Lundi compris dans les 7 jours du planning (il y en a toujours un).
-     */
+    // Lundi compris dans les 7 jours du planning (il y en a toujours un).
     private static LocalDate premierLundi(Etablissement station) {
         LocalDate jour = station.getPremierJour();
         while (station.estOuvert(jour)) {

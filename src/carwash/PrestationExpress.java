@@ -1,30 +1,30 @@
 /*
- * Projet  : Station de lavage (carwash-manager-java) - Partie 1
- * Membres : Edwin AKOPIAN, Valentin CHARBONNIER, Bastien CELERIER, Nils JOLY
- * Groupe  : ING1 APP BDML2 - EFREI Paris - 2026/2027
- * Fichier : PrestationExpress.java
- * Rôle    : Prestation express : lavage + séchage, et nettoyage de
- *           l'intérieur seulement si le client le demande.
- * Date    : 17/12/2026
+ * Noms : Edwin AKOPIAN, Valentin CHARBONNIER, Bastien CELERIER, Nils JOLY
+ * Groupe : ING1 APP BDML2
+ * Rôle du programme : Projet Station de lavage (partie 1) - Classe PrestationExpress : lavage
+ *                    et séchage, nettoyage de l'intérieur seulement si le client le demande.
+ * Date : 17/12/2026
  */
 package carwash;
 
 public class PrestationExpress extends Prestation {
 
+    //nouveaux attributs
     private boolean nettoyageInterieur;     // true si l'intérieur doit être nettoyé
 
+    //constructeurs
     public PrestationExpress(char categorie, boolean nettoyageInterieur) {
         super(categorie);
         this.nettoyageInterieur = nettoyageInterieur;
     }
 
+    //méthodes propres à la classe
     public boolean isNettoyageInterieur() {
         return this.nettoyageInterieur;
     }
 
-    /**
-     * Le nettoyage de l'intérieur n'est facturé que s'il a été choisi.
-     */
+    //méthodes redéclarées
+    // Le nettoyage de l'intérieur n'est facturé que s'il a été choisi.
     @Override
     public double interieur() {
         return this.nettoyageInterieur ? tarifInterieur() : 0.0;
