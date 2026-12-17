@@ -1,6 +1,6 @@
 /*
  * Noms : Edwin AKOPIAN, Valentin CHARBONNIER, Bastien CELERIER, Nils JOLY
- * Groupe : ING1 APP BDML2
+ * Groupe : ING1 APP BDML2 - Groupe 4
  * Rôle du programme : Projet Station de lavage (partie 1) - Classe RendezVous : client
  *                    concerné, prestation choisie et son prix.
  * Date : 17/12/2026
