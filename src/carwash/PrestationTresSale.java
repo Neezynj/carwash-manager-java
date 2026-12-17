@@ -1,6 +1,6 @@
 /*
  * Noms : Edwin AKOPIAN, Valentin CHARBONNIER, Bastien CELERIER, Nils JOLY
- * Groupe : ING1 APP BDML2
+ * Groupe : ING1 APP BDML2 - Groupe 4
  * Rôle du programme : Projet Station de lavage (partie 1) - Classe PrestationTresSale : mêmes
  *                    phases qu'un véhicule sale, avec un surcoût sur le prélavage et le
  *                    lavage selon le type de salissure.
