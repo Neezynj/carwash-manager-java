@@ -26,7 +26,7 @@ Application console développée en Java dans le cadre du module **Conception et
 
 ## Équipe & Jalons
 
-* **Membres :** [Prénom Nom 1], [Prénom Nom 2], [Prénom Nom 3], [Prénom Nom 4] *(Rappel : vérifier les consignes sur les cartouches d'identification en en-tête de chaque fichier `.java`)*.
+* **Membres :** Edwin AKOPIAN, Valentin CHARBONNIER, Bastien CELERIER, Nils JOLY *(Rappel : vérifier les consignes sur les cartouches d'identification en en-tête de chaque fichier `.java`)*.
 * **Partie 1 (Modélisation & méthodes de base) :** 17 décembre 2026
 * **Version finale & Rapport :** 18 janvier 2027
 * **Soutenance orale :** 19 janvier 2027
