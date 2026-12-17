@@ -73,9 +73,9 @@ public class Client {
      * (sans tenir compte des majuscules), puis sur le numéro de téléphone,
      * puis sur le numéro de client en cas d'égalité parfaite.
      *
-     * @param autre le client auquel on compare l'objet appelant
-     * @return true si l'objet appelant doit être placé après autre dans le
-     *         tableau des clients, false sinon
+     * Paramètre autre : le client auquel on compare l'objet appelant
+     * Retourne true si l'objet appelant doit être placé après autre dans le
+     *          tableau des clients, false sinon
      */
     public boolean placerApres(Client autre) {
         int comparaison = this.nom.compareToIgnoreCase(autre.nom);

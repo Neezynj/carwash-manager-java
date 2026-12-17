@@ -23,8 +23,7 @@ public class RendezVous {
     }
 
     /**
-     * Crée un rendez-vous avec un prix déjà connu (utile, par exemple, pour
-     * recharger un rendez-vous enregistré).
+     * Crée un rendez-vous dont le prix est donné.
      */
     public RendezVous(Client client, Prestation prestation, double prix) {
         this.client = client;

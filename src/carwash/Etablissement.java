@@ -110,7 +110,7 @@ public class Etablissement {
      * Recherche le client correspondant au nom et au numéro de téléphone
      * donnés (nom comparé sans tenir compte des majuscules).
      *
-     * @return le client trouvé, ou null s'il n'y en a pas
+     * Retourne le client trouvé, ou null s'il n'y en a pas
      */
     public Client rechercher(String nom, String telephone) {
         for (int i = 0; i < this.nbClients; i++) {
@@ -124,8 +124,8 @@ public class Etablissement {
     /**
      * Ajoute un client à partir de son nom et de son numéro de téléphone.
      *
-     * @return le client ajouté (ou le client déjà enregistré avec ce nom et
-     *         ce téléphone), null si le tableau des clients est plein
+     * Retourne le client ajouté (ou le client déjà enregistré avec ce nom et
+     *          ce téléphone), null si le tableau des clients est plein
      */
     public Client ajouter(String nom, String telephone) {
         return ajouterClient(nom, telephone, null);
@@ -135,8 +135,8 @@ public class Etablissement {
      * Ajoute un client à partir de son nom, de son numéro de téléphone et de
      * son adresse électronique.
      *
-     * @return le client ajouté (ou le client déjà enregistré avec ce nom et
-     *         ce téléphone), null si le tableau des clients est plein
+     * Retourne le client ajouté (ou le client déjà enregistré avec ce nom et
+     *          ce téléphone), null si le tableau des clients est plein
      */
     public Client ajouter(String nom, String telephone, String email) {
         return ajouterClient(nom, telephone, email);
@@ -333,8 +333,8 @@ public class Etablissement {
      * Recherche un créneau pour un jour donné : affiche les heures
      * disponibles, fait choisir l'une d'elles et retourne le créneau.
      *
-     * @return le créneau choisi, ou null si aucun n'est disponible ou si
-     *         l'utilisateur annule
+     * Retourne le créneau choisi, ou null si aucun n'est disponible ou si
+     *          l'utilisateur annule
      */
     public LocalDateTime rechercher(LocalDate jour) {
         LocalTime[] heures = heuresDisponibles(jour);       // traitement
@@ -351,8 +351,8 @@ public class Etablissement {
      * Recherche un créneau pour une heure donnée : affiche les jours
      * disponibles, fait choisir l'un d'eux et retourne le créneau.
      *
-     * @return le créneau choisi, ou null si aucun n'est disponible ou si
-     *         l'utilisateur annule
+     * Retourne le créneau choisi, ou null si aucun n'est disponible ou si
+     *          l'utilisateur annule
      */
     public LocalDateTime rechercher(LocalTime heure) {
         LocalDate[] jours = joursDisponibles(heure);        // traitement
@@ -408,9 +408,9 @@ public class Etablissement {
     /**
      * Ajoute un rendez-vous pour une prestation express.
      *
-     * @return le rendez-vous ajouté, ou null si le client n'est pas un client
-     *         de l'établissement, si le créneau n'est pas disponible ou si la
-     *         catégorie est invalide
+     * Retourne le rendez-vous ajouté, ou null si le client n'est pas un client
+     *          de l'établissement, si le créneau n'est pas disponible ou si la
+     *          catégorie est invalide
      */
     public RendezVous ajouter(Client client, LocalDateTime creneau, char categorie, boolean interieur) {
         if (!Prestation.categorieValide(categorie)) {
@@ -422,7 +422,7 @@ public class Etablissement {
     /**
      * Ajoute un rendez-vous pour une prestation véhicule sale.
      *
-     * @return le rendez-vous ajouté, ou null (cf. méthode précédente)
+     * Retourne le rendez-vous ajouté, ou null (cf. méthode précédente)
      */
     public RendezVous ajouter(Client client, LocalDateTime creneau, char categorie) {
         if (!Prestation.categorieValide(categorie)) {
@@ -434,8 +434,8 @@ public class Etablissement {
     /**
      * Ajoute un rendez-vous pour une prestation véhicule très sale.
      *
-     * @return le rendez-vous ajouté, ou null (cf. méthodes précédentes, ou
-     *         type de salissure invalide)
+     * Retourne le rendez-vous ajouté, ou null (cf. méthodes précédentes, ou
+     *          type de salissure invalide)
      */
     public RendezVous ajouter(Client client, LocalDateTime creneau, char categorie, int typeSalissure) {
         if (!Prestation.categorieValide(categorie) || !PrestationTresSale.salissureValide(typeSalissure)) {

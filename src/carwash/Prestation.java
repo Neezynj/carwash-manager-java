@@ -30,8 +30,8 @@ public class Prestation {
     /**
      * Crée une prestation pour un véhicule de la catégorie donnée.
      *
-     * @param categorie 'A', 'B' ou 'C' (minuscule acceptée)
-     * @throws IllegalArgumentException si la catégorie n'existe pas
+     * Paramètre categorie : 'A', 'B' ou 'C' (minuscule acceptée)
+     * Lève une IllegalArgumentException si la catégorie n'existe pas
      */
     public Prestation(char categorie) {
         char cat = Character.toUpperCase(categorie);

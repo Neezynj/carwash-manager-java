@@ -24,7 +24,7 @@ public class PrestationTresSale extends PrestationSale {
     private int typeSalissure;      // 1 : nourriture, 2 : boue, 3 : transpiration, 4 : graisse
 
     /**
-     * @throws IllegalArgumentException si le type de salissure n'existe pas
+     * Lève une IllegalArgumentException si le type de salissure n'existe pas
      */
     public PrestationTresSale(char categorie, int typeSalissure) {
         super(categorie);
