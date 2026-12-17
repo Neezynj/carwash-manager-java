@@ -1,0 +1,20 @@
+# --- NetBeans / Ant ---
+build/
+dist/
+nbproject/private/
+nbbuild/
+nb-configuration.xml
+
+# --- Java ---
+*.class
+*.jar
+*.log
+hs_err_pid*
+
+# --- IDE / OS ---
+.idea/
+.vscode/
+*.iml
+.DS_Store
+Thumbs.db
+desktop.ini
